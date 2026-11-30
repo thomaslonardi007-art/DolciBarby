@@ -3,11 +3,11 @@ ISTRUZIONI - Sito "Dolci Barby"
 
 File principali:
 - index.html        -> Home
-- servizi.html      -> Servizi (torte, dolci, catering, tortellini, pasticci)
-- richieste.html    -> Pagina richieste (form -> WhatsApp)
-- contatti.html     -> Contatti
+- servizi.html      -> Preparazioni (torte, dolci, catering, tortellini, pasticci)
+- contatti.html     -> Contatti (con form di contatto)
+- privacy.html      -> Privacy
 - style.css         -> Stili
-- main.js           -> Script (menu, form, link WhatsApp)
+- main.js           -> Script (menu, form, link WhatsApp, cookie banner)
 
 LOGO
 ----

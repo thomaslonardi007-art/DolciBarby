@@ -34,50 +34,34 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 
-// --- Pagina Richieste: gestione form ---
-function buildRequestMessage(data) {
+// --- Pagina Contatto: gestione form ---
+function buildContactMessage(data) {
   const lines = [];
-  lines.push("🍰 *Nuova richiesta dal sito*");
+  lines.push("📩 *Messaggio dal sito*");
   lines.push("");
   lines.push(`👤 Nome: ${data.nome}`);
-  if (data.telefono) lines.push(`📞 Telefono: ${data.telefono}`);
   if (data.email) lines.push(`✉️ Email: ${data.email}`);
-  lines.push(`🎉 Tipo richiesta: ${data.tipo}`);
-  if (data.occasione) lines.push(`📅 Occasione: ${data.occasione}`);
-  if (data.data) lines.push(`🗓 Data desiderata: ${data.data}`);
-  if (data.persone) lines.push(`👥 Persone: ${data.persone}`);
-  if (data.gusto) lines.push(`🍫 Gusto / farcitura: ${data.gusto}`);
-  if (data.budget) lines.push(`💰 Budget indicativo: ${data.budget}`);
-  if (data.foto) lines.push(`📎 Foto selezionata: ${data.foto} (da allegare su WhatsApp)`);
   lines.push("");
-  lines.push("📝 Dettagli:");
-  lines.push(data.dettagli || "(nessun dettaglio)");
+  lines.push("📝 Messaggio:");
+  lines.push(data.messaggio || "(nessun messaggio)");
   lines.push("");
-  lines.push("Inviato dal sito web. Grazie! 🌸");
+  lines.push("Inviato dal sito. Grazie! 🌸");
   return lines.join("\n");
 }
 
-function handleRequestForm(e) {
+function handleContactForm(e) {
   e.preventDefault();
   const form = e.target;
   const data = {
     nome: form.nome.value.trim(),
-    telefono: form.telefono.value.trim(),
     email: form.email.value.trim(),
-    tipo: form.tipo.value,
-    occasione: form.occasione.value.trim(),
-    data: form.data.value,
-    persone: form.persone.value.trim(),
-    gusto: form.gusto.value.trim(),
-    budget: form.budget.value.trim(),
-    dettagli: form.dettagli.value.trim(),
-    foto: form.foto && form.foto.files && form.foto.files[0] ? form.foto.files[0].name : "",
+    messaggio: form.messaggio.value.trim(),
   };
-  if (!data.nome || !data.tipo) {
-    alert("Per favore compila almeno il nome e il tipo di richiesta.");
+  if (!data.nome || !data.email || !data.messaggio) {
+    alert("Per favore compila tutti i campi.");
     return;
   }
-  const msg = buildRequestMessage(data);
+  const msg = buildContactMessage(data);
   // Aggiorna anteprima
   const preview = document.getElementById("wa-preview-text");
   if (preview) preview.textContent = msg;
@@ -87,19 +71,39 @@ function handleRequestForm(e) {
 
 // Inizializza form se presente
 document.addEventListener("DOMContentLoaded", () => {
-  const form = document.getElementById("request-form");
-  if (form) form.addEventListener("submit", handleRequestForm);
+  const form = document.getElementById("contact-form");
+  if (form) form.addEventListener("submit", handleContactForm);
+});
 
-  // Mostra campo foto solo per cialda in ostia
-  const tipo = document.getElementById("tipo");
-  const fileField = document.getElementById("file-field");
-  if (tipo && fileField) {
-    const toggle = () => {
-      fileField.style.display = (tipo.value === "Cialda in ostia personalizzata") ? "" : "none";
-    };
-    tipo.addEventListener("change", toggle);
-    toggle();
+// --- Logo modal (click sul logo per ingrandire) ---
+document.addEventListener("DOMContentLoaded", () => {
+  const logo = document.querySelector(".logo");
+  if (!logo) return;
+
+  if (!document.getElementById("logo-modal")) {
+    const modal = document.createElement("div");
+    modal.id = "logo-modal";
+    modal.className = "logo-modal";
+    modal.innerHTML = `
+      <button type="button" class="logo-modal-close" aria-label="Chiudi">&times;</button>
+      <img src="LogoBarby.png" alt="Logo Barby">
+    `;
+    document.body.appendChild(modal);
+
+    const close = () => modal.classList.remove("open");
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal || e.target.classList.contains("logo-modal-close")) close();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") close();
+    });
   }
+
+  const modal = document.getElementById("logo-modal");
+  logo.addEventListener("click", (e) => {
+    e.preventDefault();
+    modal.classList.add("open");
+  });
 });
 
 // --- Cookie banner ---

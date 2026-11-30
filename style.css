@@ -195,6 +195,23 @@ p { margin: 0 0 1em; }
 .social-links a:hover { background: var(--rose); color: var(--white); }
 .footer-bottom { border-top: 1px solid rgba(255,255,255,.12); padding-top: 18px; text-align: center; font-size: .85rem; color: #b9a896; }
 
+/* ---------- Logo modal ---------- */
+.logo-modal {
+  position: fixed; inset: 0; z-index: 100;
+  background: rgba(0,0,0,.75);
+  display: none; align-items: center; justify-content: center;
+  padding: 20px;
+}
+.logo-modal.open { display: flex; }
+.logo-modal img {
+  max-width: 90vw; max-height: 90vh;
+  border-radius: 16px; box-shadow: 0 20px 60px rgba(0,0,0,.5);
+}
+.logo-modal-close {
+  position: absolute; top: 16px; right: 20px;
+  color: #fff; font-size: 2.4rem; line-height: 1;
+  background: none; border: 0; cursor: pointer;
+}
 /* ---------- Cookie banner ---------- */
 .cookie-banner {
   position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 70;

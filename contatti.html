@@ -20,10 +20,8 @@
       <button class="burger" aria-label="Menu">☰</button>
       <ul class="nav-links">
         <li><a href="index.html">Home</a></li>
-        <li><a href="servizi.html">Servizi</a></li>
-        <li><a href="richieste.html">Richieste</a></li>
+        <li><a href="servizi.html">Preparazioni</a></li>
         <li><a href="contatti.html">Contatti</a></li>
-        <li><a href="richieste.html" class="nav-cta">Ordina su WhatsApp</a></li>
       </ul>
     </div>
   </header>
@@ -33,7 +31,7 @@
       <div class="container">
         <div class="section-title">
           <h2>Contatti</h2>
-          <p>Per ordini, richieste e informazioni: chiamaci o scrivici su WhatsApp.</p>
+          <p>Per informazioni o curiosità: chiamaci o scrivici su WhatsApp.</p>
         </div>
 
         <div style="max-width:640px; margin:0 auto;">
@@ -47,7 +45,7 @@
               </div>
             </div>
             <div class="contact-item">
-              <div class="ic">💬</div>
+              <div class="ic"><img src="whatsapp.svg" alt="" width="18" height="18" style="vertical-align:middle;"></div>
               <div>
                 <div style="font-size:.85rem;color:var(--muted);">WhatsApp</div>
                 <a href="https://wa.me/393408396496" target="_blank" rel="noopener">Scrivici su WhatsApp</a>
@@ -64,12 +62,12 @@
               <div class="ic">📍</div>
               <div>
                 <div style="font-size:.85rem;color:var(--muted);">Zona</div>
-                <span>Consegna e ritiro su accordo</span>
+                <span>Su accordo</span>
               </div>
             </div>
             <div style="margin-top:18px; display:flex; gap:12px; flex-wrap:wrap;">
               <a href="tel:+393408396496" class="btn btn-outline">📞 Chiama</a>
-              <a href="https://wa.me/393408396496" target="_blank" rel="noopener" class="btn btn-wa">💬 WhatsApp</a>
+              <a href="https://wa.me/393408396496" target="_blank" rel="noopener" class="btn btn-wa"><img src="whatsapp.svg" alt="" width="18" height="18" style="vertical-align:middle;"> WhatsApp</a>
             </div>
           </div>
         </div>
@@ -82,14 +80,43 @@
             <a href="#" aria-label="Instagram" style="background:var(--cream-2); color:var(--brown-dark);"><img src="Instagram.png" alt="Instagram"></a>
             <a href="#" aria-label="Facebook" style="background:var(--cream-2); color:var(--brown-dark);"><img src="Facebook.png" alt="Facebook"></a>
             <a href="#" aria-label="YouTube" style="background:var(--cream-2); color:var(--brown-dark);"><img src="Youtube.png" alt="YouTube"></a>
-            <a href="#" aria-label="TikTok" style="background:var(--cream-2); color:var(--brown-dark);"><img src="Tiktok.png" alt="TikTok"></a>
+
           </div>
         </div>
 
-        <div style="text-align:center; margin-top:40px;">
-          <h3 style="font-family:'Playfair Display',serif;">Preferisci un modulo?</h3>
-          <p style="color:var(--muted);">Usa la pagina Richieste per inviare una richiesta dettagliata su WhatsApp.</p>
-          <a href="richieste.html" class="btn btn-primary">Vai alle Richieste</a>
+        <div style="max-width:640px; margin:40px auto 0;">
+          <h3 style="font-family:'Playfair Display',serif; text-align:center;">Scrivimi un messaggio</h3>
+          <p style="color:var(--muted); text-align:center;">Per informazioni o curiosità, scrivimi pure.</p>
+          <div class="form-wrap">
+            <form id="contact-form" novalidate>
+              <div class="form-grid">
+                <div class="field full">
+                  <label for="nome">Nome *</label>
+                  <input type="text" id="nome" name="nome" required placeholder="Mario Rossi">
+                </div>
+                <div class="field full">
+                  <label for="email">Email *</label>
+                  <input type="email" id="email" name="email" required placeholder="nome@email.it">
+                </div>
+                <div class="field full">
+                  <label for="messaggio">Messaggio *</label>
+                  <textarea id="messaggio" name="messaggio" required placeholder="Scrivi qui il tuo messaggio..."></textarea>
+                </div>
+              </div>
+
+              <div class="checkbox-row">
+                <input type="checkbox" id="privacy" name="privacy" required>
+                <label for="privacy">Acconsento al contatto tramite WhatsApp/telefono per rispondere al mio messaggio.</label>
+              </div>
+
+              <button type="submit" class="btn btn-wa" style="width:100%; justify-content:center;"><img src="whatsapp.svg" alt="" width="18" height="18" style="vertical-align:middle;"> Invia messaggio</button>
+
+              <div class="wa-preview">
+                <strong>Anteprima messaggio:</strong>
+                <span id="wa-preview-text">Compila il modulo e premi invio per generare il messaggio.</span>
+              </div>
+            </form>
+          </div>
         </div>
       </div>
     </section>
@@ -106,28 +133,27 @@
           <h4>Pagine</h4>
           <ul style="list-style:none;padding:0;margin:0;line-height:2;">
             <li><a href="index.html">Home</a></li>
-            <li><a href="servizi.html">Servizi</a></li>
-            <li><a href="richieste.html">Richieste</a></li>
+            <li><a href="servizi.html">Preparazioni</a></li>
             <li><a href="contatti.html">Contatti</a></li>
             <li><a href="privacy.html">Privacy</a></li>
           </ul>
         </div>
         <div>
           <h4>Contatti</h4>
-          <p>📞 <a href="tel:+393408396496">340 8396496</a><br>💬 <a href="https://wa.me/393408396496" target="_blank" rel="noopener">WhatsApp</a></p>
+          <p>📞 <a href="tel:+393408396496">340 8396496</a><br><img src="whatsapp.svg" alt="" width="18" height="18" style="vertical-align:middle;"> <a href="https://wa.me/393408396496" target="_blank" rel="noopener">WhatsApp</a></p>
           <div class="social-links">
             <a href="#" aria-label="Instagram"><img src="Instagram.png" alt="Instagram"></a>
             <a href="#" aria-label="Facebook"><img src="Facebook.png" alt="Facebook"></a>
             <a href="#" aria-label="YouTube"><img src="Youtube.png" alt="YouTube"></a>
-            <a href="#" aria-label="TikTok"><img src="Tiktok.png" alt="TikTok"></a>
+
           </div>
         </div>
       </div>
-      <div class="footer-bottom">© <span id="year"></span> Dolci Barby — Tutti i diritti riservati.</div>
+      <div class="footer-bottom">© <span id="year"></span> Dolci Barby — Tutti i diritti riservati. · <a href="privacy.html" style="color:#b9a896;">Privacy</a></div>
     </div>
   </footer>
 
-  <a href="https://wa.me/393408396496" target="_blank" rel="noopener" class="fab-wa" aria-label="WhatsApp">💬</a>
+  <a href="https://wa.me/393408396496" target="_blank" rel="noopener" class="fab-wa" aria-label="WhatsApp"><img src="whatsapp.svg" alt="" width="18" height="18" style="vertical-align:middle;"></a>
 
   <script src="main.js"></script>
   <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
